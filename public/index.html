@@ -43,7 +43,7 @@
         <span class="path-go">Commencer</span>
       </button>
     </div>
-    <p class="form-hint">Tu peux faire les deux, dans l’ordre que tu veux : repasse simplement ici après.</p>
+    <p class="form-hint">Tu peux faire les deux, dans l’ordre que tu veux : repasse simplement ici après. Tu veux seulement le catalogue pour enfants, à ajouter toi-même&nbsp;? <a href="/jeunesse">Prends le lien de Jeunesse FR</a>.</p>
     <div class="how">
       <h2>Comment ça marche</h2>
       <ol>
@@ -67,7 +67,7 @@
         <fieldset class="kidway enfant-only stremio-only">
           <legend>Stremio n’a pas de profils. Comment veux-tu faire&nbsp;?</legend>
           <label class="way"><input type="radio" name="kidway" value="compte" checked /><span><strong>Un compte Stremio rien que pour lui <em>conseillé</em></strong><small>Crée un 2e compte Stremio sur <a href="https://web.stremio.com/#/intro" target="_blank" rel="noopener">web.stremio.com</a> avec une autre adresse e-mail (gratuit), puis mets son email et son mot de passe juste en dessous. On n’y installe que des choses pour enfants. Sur sa tablette ou sa télé, connecte-toi avec ce compte.</small></span></label>
-          <label class="way"><input type="radio" name="kidway" value="categorie" /><span><strong>Juste une catégorie Jeunesse sur mon compte</strong><small>3 rangées de plus sur ton accueil (Dessins animés, Séries pour enfants, À voir en famille), au milieu des tiennes. Pratique pour trouver un dessin animé, mais le reste de Stremio n’est pas filtré. Tes addons ne bougent pas.</small></span></label>
+          <label class="way"><input type="radio" name="kidway" value="categorie" /><span><strong>Juste une catégorie Jeunesse sur mon compte</strong><small>Quelques rangées de plus sur ton accueil (Héros, Films et Séries pour enfants, Noël en décembre), filtrées à son âge. Le reste de Stremio n’est pas filtré. Tes addons ne bougent pas.</small></span></label>
         </fieldset>
         <div class="grid2">
           <div class="field">
@@ -168,14 +168,10 @@
         <p class="lead stremio-only" id="kid-st-lead"></p>
 
         <fieldset class="choice nuvio-only" hidden>
-          <legend>Son profil</legend>
-          <label class="chip"><input type="radio" name="kidprof" value="new" checked /> Créer un nouveau profil</label>
-          <label class="chip"><input type="radio" name="kidprof" value="old" /> Il a déjà un profil (le choisir)</label>
+          <legend>Profil Nuvio</legend>
+          <label class="chip"><input type="radio" name="kidprof" value="new" checked /> Créer un profil par enfant</label>
+          <label class="chip"><input type="radio" name="kidprof" value="old" /> Il a déjà un profil (le choisir ou changer ses réglages)</label>
         </fieldset>
-        <div class="field nuvio-only" id="kid-new" hidden>
-          <label for="kid-name">Nom du profil</label>
-          <input id="kid-name" type="text" value="Jeunesse" maxlength="20" />
-        </div>
         <div class="field nuvio-only" id="kid-old" hidden>
           <button class="btn" type="button" id="kid-load">Voir mes profils Nuvio</button>
           <div class="row" id="kid-pick" hidden>
@@ -185,15 +181,8 @@
           <p class="form-hint" id="kid-old-hint">On remplace les addons de ce profil par l’espace enfant (Annuler les remet).</p>
         </div>
 
-
-        <fieldset class="ages" id="kid-ages">
-          <legend>Son âge</legend>
-            <label class="age-card"><input type="radio" name="kidage" value="7" /><strong>Moins de 7 ans</strong><small>Dessins animés et films pour tout-petits</small></label>
-            <label class="age-card"><input type="radio" name="kidage" value="10" /><strong>Moins de 10 ans</strong><small>Films et séries tous publics</small></label>
-            <label class="age-card"><input type="radio" name="kidage" value="12" /><strong>Moins de 12 ans</strong><small>Tous publics, plus quelques films un peu plus intenses</small></label>
-            <label class="age-card"><input type="radio" name="kidage" value="16" /><strong>Moins de 16 ans</strong><small>Presque tout, sauf les films interdits aux moins de 16 ans</small></label>
-        </fieldset>
-        <p class="form-hint" id="kid-age-hint">Choisis son âge pour continuer.</p>
+        <div id="kid-fiches" class="kid-fiches"></div>
+        <button class="btn nuvio-only" type="button" id="kid-add" hidden>+ Ajouter un autre enfant</button>
         <p class="form-hint nuvio-only" hidden><strong>Conseil :</strong> dans Nuvio, mets un code PIN sur tes profils adultes. Sinon, ton enfant peut passer sur le tien.</p>
       </section>
 
@@ -222,10 +211,12 @@
         </fieldset>
         <p class="form-hint kid-hide-cat">Décoche ce que tu ne veux pas voir. Sans la 4K, les liens Full HD arrivent tout de suite, sans dérouler une liste de 4K. En gardant seulement 720p, les fichiers sont bien plus légers : pour une petite connexion qui coupe en Full HD. AIOSources et FKStream ne savent pas filtrer la résolution : chez eux, tout peut encore apparaître.</p>
         <label class="check kid-hide-cat"><input type="checkbox" name="cam" checked /> Écarter les CAM et TS (films filmés en salle, image et son mauvais)</label>
+        <label class="check enfant-only kid-hide-cat"><input type="checkbox" name="vf" checked /> Seulement des vidéos en français (VF)</label>
+        <p class="form-hint enfant-only kid-hide-cat">Pas de version originale ni de sous-titrée dans les liens. Torrentio et TorrentsDB, qui renvoient surtout de l’anglais, ne sont alors pas installés. Décoche si ton enfant regarde aussi en version originale.</p>
         <label class="check adulte-only"><input type="checkbox" name="notes" checked /> Afficher les notes des films et séries sur les affiches</label>
         <p class="form-hint adulte-only">Un petit bandeau avec les notes (IMDb, Rotten Tomatoes…) apparaît en bas de chaque affiche dans les catalogues. Décoche si tu préfères les affiches toutes simples.</p>
         <label class="check adulte-only"><input type="checkbox" name="keep" /> Garder aussi les addons que j’ai déjà (sinon ils sont remplacés)</label>
-        <details class="more">
+        <details class="more kid-hide-cat">
           <summary>Tu as déjà un compte Lumio, WaStream ou Stream-Fusion&nbsp;?</summary>
           <p class="form-hint">Colle ton lien d’installation (il finit par /manifest.json). Sinon, laisse vide : on te les configure automatiquement.</p>
           <div class="field"><label for="mine_lumio">Lumio</label><input id="mine_lumio" type="url" name="mine_lumio" spellcheck="false" placeholder="https://…/manifest.json" /></div>
@@ -254,10 +245,10 @@
     <aside class="card summary kid-aside enfant-only">
       <div class="nuvio-only" hidden>
         <h2>Ce que verra ton enfant</h2>
-        <div class="kid-sees"><strong>Un accueil pour enfants</strong><span>Films et séries pour enfants, nouveautés, grands classiques</span></div>
-        <div class="kid-sees"><strong>Des collections</strong><span>Genres, studios (Disney, Pixar…), chaînes (Nickelodeon…)</span></div>
-        <div class="kid-sees"><strong>Une recherche verrouillée</strong><span>Chaque résultat est vérifié : rien au-dessus de son âge</span></div>
-        <p class="form-hint">Les liens vidéo sont les mêmes que les tiens, avec ta clé debrid. Seuls les titres classés officiellement apparaissent, sans horreur ; un titre sans classification est écarté.</p>
+        <div class="kid-sees"><strong>Un accueil pour enfants</strong><span>Ses héros, films et séries, une surprise chaque jour, les films de Noël en décembre</span></div>
+        <div class="kid-sees"><strong>Des collections</strong><span>Héros, sagas, genres, studios (Disney, Pixar…), chaînes (Gulli, Okoo, Nickelodeon…)</span></div>
+        <div class="kid-sees"><strong>Une recherche verrouillée</strong><span>Chaque résultat et chaque fiche sont vérifiés : rien au-dessus de son âge</span></div>
+        <p class="form-hint">Les vidéos passent par ta clé debrid. Seuls les titres classés officiellement apparaissent, sans horreur ; un titre sans classification est écarté.</p>
       </div>
       <div class="stremio-only">
         <h2>Pourquoi Nuvio fait plus&nbsp;?</h2>
@@ -287,12 +278,19 @@
     <p>La dernière ligne dit « Terminé : … addons installés ». Ferme complètement ton appli puis rouvre-la : les addons apparaissent sur tous tes appareils, en quelques secondes à une ou deux minutes au plus.</p>
     <h3>Un addon affiche ✗ ?</h3>
     <p>Pendant l’installation, un ✗ veut dire que cet addon ne répondait pas à ce moment-là : il est sauté, les autres sont installés quand même. Repasse plus tard pour l’ajouter.</p>
+    <h3>Espace enfant : un titre ne devrait pas être là, ou il en manque un ?</h3>
+    <p>Repasse par « Créer un espace enfant », ouvre « Interdire ou autoriser un titre précis » et choisis « Jamais » ou « Toujours ». Sur Nuvio, prends « Il a déjà un profil » : ses réglages actuels reviennent tout seuls.</p>
+    <h3>Espace enfant : que se passe-t-il quand il grandit ?</h3>
+    <p>Avec l’année de naissance, le filtre s’ouvre tout seul le 1er janvier qui suit ses 7, 10 et 12 ans : rien à refaire. Sur Nuvio, les dossiers (héros, sagas) gardent la liste du jour de l’installation ; repasse ici si tu veux en voir de nouveaux.</p>
+    <h3>Espace enfant : peut-il en sortir ?</h3>
+    <p>Sur Nuvio, oui s’il ouvre ton profil : mets un code PIN sur les profils adultes. Sur Stremio, connecte ses appareils seulement à son compte à lui.</p>
     <h3>Mes clés sont-elles gardées ?</h3>
     <p>Non. Tes clés servent à fabriquer tes liens d’addons puis sont oubliées : rien n’est enregistré. Seul un compteur d’installations existe : un simple nombre, sans rien sur toi. Pour bloquer ceux qui testeraient des clés volées à la chaîne, le nombre d’essais est aussi compté pendant 10 minutes, sous une empreinte brouillée de ta connexion (jamais ton adresse elle-même), puis effacé. Le code est public.</p>
   </details>
 
   <footer>Cette page n’héberge aucun contenu : elle configure des addons tiers sur ton propre compte. Code public, aucune donnée gardée.</footer>
 
+  <script src="/enfant.js"></script>
   <script>
   (() => {
     const STREMIO_API = 'https://api.strem.io/api';
@@ -320,16 +318,6 @@
       ...new TextEncoder().encode(JSON.stringify({ ...conf, ...(gemini && { k: gemini }) })),
     )).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     const catfrBase = (gemini) => catfrUrl(CATFR_CONF, gemini);
-    // Âges du profil Jeunesse : seuls les titres classés strictement sous cet âge (voir lib/jeunesse.js)
-    const AGES = [[7, 'Enfant · moins de 7 ans'], [10, 'Enfant · moins de 10 ans'], [12, 'Ado · moins de 12 ans'], [16, 'Ado · moins de 16 ans']];
-    const b64url = (o) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    // Notre addon, servi par ce site ; le jeton TMDB de la personne est dans le lien (comme pour WaStream)
-    const jeunesseBase = (tmdb, age) => `${location.origin}/jeunesse/${b64url({ t: tmdb, a: age })}`;
-    // Pour Stremio (pas de profils) : 3 rangées seulement sur l'accueil, Dessins animés, Séries pour les enfants, À voir en famille
-    const CATFR_JEUNESSE = {
-      n: 'Catalogue FR Jeunesse', r: ['p0', 'p1', 10],
-      x: [{ n: 'Dessins animés', t: 2, g: [2] }, { n: 'Séries pour les enfants', t: 1, g: [18] }], e: [10], f: 1,
-    };
     // Affiches du Catalogue FR au style de Belouga (le code « Q0Hv » contient les réglages, rien n'est stocké chez lui)
     const CATFR_AFFICHES = 'https://affiches.xnzxflix.workers.dev/perso/Q0Hv/{type}/{shape}/{id}.jpg';
     const CINEMETA = 'https://v3-cinemeta.strem.io/manifest.json';
@@ -643,6 +631,7 @@
       profilesLoaded = false;
       profilesList.replaceChildren();
       kidPick.hidden = true;
+      kidToken = '';
     }));
 
     // Chemin choisi à l'arrivée : « adulte » (mes addons) ou « enfant » (espace enfant) ; #enfants ouvre directement le second
@@ -669,17 +658,38 @@
     const kidPin = document.getElementById('kid-pin');
     const kidOldHint = document.getElementById('kid-old-hint');
     let kidProfiles = [];
+    let kidToken = ''; // connexion gardée le temps de relire les réglages du profil choisi
+
+    // Fiches : une par nouveau profil (Nuvio), une seule sinon
+    const kidBox = document.getElementById('kid-fiches');
+    const kidAdd = document.getElementById('kid-add');
+    const kidNew = () => form.platform.value === 'nuvio' && kidVal('kidprof') === 'new';
+    const kidOpt = { jeton: () => (tmdbOk() ? form.tmdb.value.trim() : ''), change: () => updateSummary() };
+    const addKid = (nomDefaut) => {
+      const f = Enfant.fiche({ ...kidOpt, avecNom: true, nomDefaut, retirer: kidFiches.length ? (x) => { kidFiches.splice(kidFiches.indexOf(x), 1); x.el.remove(); updateSummary(); } : null });
+      kidFiches.push(f);
+      return f;
+    };
+    const kidFiches = []; // nouveaux profils Nuvio
+    let kidSeul = null; // profil existant, compte Stremio ou catégorie
+    const kidActives = () => (kidNew() ? kidFiches : [kidSeul]);
+    kidAdd.addEventListener('click', () => {
+      const f = addKid(`Enfant ${kidFiches.length + 1}`);
+      updateSummary();
+      f.el.querySelector('input').select();
+    });
     document.getElementById('kid-load').addEventListener('click', async (e) => {
       if (!form.email.value.trim() || !form.password.value) return void (kidOldHint.textContent = '✗ Remplis d’abord ton email et ton mot de passe (onglet « Ton appli »).');
       e.target.disabled = true;
       kidOldHint.textContent = 'Connexion à Nuvio…';
       try {
         // Un profil qui suit le principal n'a pas ses propres addons : on ne le propose pas
-        kidProfiles = (await nuvio.profiles(await nuvio.login(form.email.value.trim(), form.password.value))).filter((p) => p.profile_index !== 1 && !p.uses_primary_addons);
+        kidToken = await nuvio.login(form.email.value.trim(), form.password.value);
+        kidProfiles = (await nuvio.profiles(kidToken)).filter((p) => p.profile_index !== 1 && !p.uses_primary_addons);
         kidProfile.replaceChildren(new Option('Choisis son profil…', ''), ...kidProfiles.map((p) => new Option(p.name || `Profil ${p.profile_index}`, p.profile_index)));
         kidPick.hidden = !kidProfiles.length;
         kidOldHint.textContent = kidProfiles.length ? 'On remplace les addons de ce profil par l’espace enfant (« Annuler » les remet).'
-          : 'Aucun autre profil que le principal : choisis plutôt « Créer un nouveau profil ».';
+          : 'Aucun autre profil que le principal : choisis plutôt « Créer un profil par enfant ».';
       } catch (err) {
         kidOldHint.textContent = `✗ ${err.message}`;
       }
@@ -690,13 +700,22 @@
       const p = kidProfiles.find((x) => x.profile_index === +kidProfile.value);
       kidPin.hidden = !p?.pin_enabled;
       kidPin.value = '';
+      if (!p) return;
+      // Déjà un espace enfant sur ce profil : ses réglages reviennent dans la fiche
+      nuvio.get(kidToken, p.profile_index).then((l) => {
+        const c = l.map((a) => Enfant.confDe(a.transportUrl)).find(Boolean);
+        if (!c || +kidProfile.value !== p.profile_index) return;
+        kidSeul.reprendre(c);
+        kidOldHint.textContent = '✓ Ce profil a déjà un espace enfant : ses réglages sont repris ci-dessous.';
+      }).catch(() => {});
     });
     kidPin.addEventListener('input', () => { kidPin.value = kidPin.value.replace(/\D/g, '').slice(0, 4); });
 
     // Ce qui manque dans l'onglet « Ton enfant » (texte affiché), ou '' si c'est bon
     function kidProblem() {
-      if (kidStremioCat()) return '';
-      if (!kidVal('kidage')) return 'Choisis l’âge de ton enfant (onglet « Ton enfant »).';
+      const f = kidActives().find((x) => x?.manque());
+      if (f) return `${f.manque()}${kidActives().length > 1 ? ` de « ${f.nom()} »` : ' de ton enfant'} (onglet « Ton enfant »).`;
+      if (kidNew() && new Set(kidFiches.map((x) => x.nom())).size < kidFiches.length) return 'Deux enfants ont le même nom de profil : change l’un des deux (onglet « Ton enfant »).';
       if (form.platform.value === 'nuvio' && kidVal('kidprof') === 'old') {
         if (!kidProfile.value) return 'Choisis le profil de ton enfant (onglet « Ton enfant » → « Voir mes profils Nuvio »).';
         if (!kidPin.hidden && kidPin.value.length !== 4) return 'Ce profil a un PIN : tape ses 4 chiffres (onglet « Ton enfant »).';
@@ -728,7 +747,7 @@
     // Onglets libres : on va où on veut, chaque onglet montre s'il est rempli (vert) ou s'il manque l'obligatoire (rouge)
     const allSteps = [...form.querySelectorAll('.step')];
     const STEPS = { adulte: ['appli', 'debrid', 'tmdb', 'trackers', 'installer'], enfant: ['appli', 'debrid', 'tmdb', 'trackers', 'enfant', 'installer'] };
-    const names = () => STEPS[mode] || STEPS.adulte;
+    const names = () => (mode === 'enfant' && kidStremioCat() ? ['appli', 'tmdb', 'enfant', 'installer'] : STEPS[mode] || STEPS.adulte);
     const stepBtns = [...document.querySelectorAll('[data-goto]')];
     const backBtn = document.getElementById('back-btn');
     const nextBtn = document.getElementById('next-btn');
@@ -747,15 +766,16 @@
     function stepProblem(name) {
       if (name === 'appli' && !form.authKey.value.trim() && (!form.email.value.trim() || !form.password.value)) return 'Il manque ton email ou ton mot de passe.';
       if (name === 'debrid' && !form.adKey.value.trim() && !form.tbKey.value.trim()) return 'Il faut au moins une clé AllDebrid ou TorBox : sans elle, les addons ne peuvent rien lire.';
-      if (name === 'tmdb' && mode === 'enfant' && !kidStremioCat() && !tmdbOk()) return 'Il faut ta clé TMDB (gratuite) pour l’espace enfant.';
+      if (name === 'tmdb' && mode === 'enfant' && !tmdbOk()) return 'Il faut ta clé TMDB (gratuite) pour l’espace enfant.';
       if (name === 'enfant' && mode === 'enfant') return kidProblem();
       return '';
     }
     // Étapes obligatoires du chemin : rouges une fois quittées sans être remplies
-    const required = () => (mode === 'enfant' ? ['appli', 'debrid', 'tmdb', 'enfant'] : ['appli', 'debrid']);
+    const required = () => (mode === 'enfant' ? ['appli', 'debrid', 'tmdb', 'enfant'].filter((n) => names().includes(n)) : ['appli', 'debrid']);
     function paintTabs() {
       stepBtns.forEach((b) => {
         const n = b.dataset.goto;
+        b.hidden = !names().includes(n);
         const done = n !== 'installer' && filled[n]?.() && !stepProblem(n);
         b.dataset.state = done ? 'done' : stepProblem(n) && visited.has(n) ? 'missing' : '';
         b.toggleAttribute('aria-current', n === names()[current]);
@@ -918,22 +938,22 @@
         // Onglet « Ton enfant » : ce qui est visible dépend de l'appli et des choix
         document.querySelectorAll('.app-name').forEach((el) => { el.textContent = app; });
         const nuv = form.platform.value === 'nuvio';
-        document.getElementById('kid-new').hidden = !nuv || kidVal('kidprof') !== 'new';
         document.getElementById('kid-old').hidden = !nuv || kidVal('kidprof') !== 'old';
-        document.getElementById('kid-ages').hidden = kidStremioCat();
+        if (kidSeul) {
+          kidBox.replaceChildren(...kidActives().map((f) => f.el));
+          kidAdd.hidden = !kidNew() || kidFiches.length >= 5; // 6 profils au plus chez Nuvio, dont le principal
+        }
         document.getElementById('kid-account-hint').innerHTML = kidStremioCat() ? 'Ton compte Stremio habituel : la catégorie Jeunesse y sera ajoutée.' : 'Mets ici l’email et le mot de passe <strong>du compte de ton enfant</strong>, pas du tien.';
-        document.getElementById('kid-st-lead').textContent = kidStremioCat() ? 'Rien à régler ici : la catégorie Jeunesse sera ajoutée à ton compte. Passe à « Installer ».' : 'Sur son compte, on n’installe que des films et des séries de son âge.';
+        document.getElementById('kid-st-lead').textContent = kidStremioCat() ? 'Ces rangées s’ajoutent à ton accueil, filtrées à son âge.' : 'Sur son compte, on n’installe que des films et des séries de son âge.';
         document.querySelectorAll('.kid-hide-cat').forEach((el) => { el.hidden = kidStremioCat(); });
-        const ageHint = document.getElementById('kid-age-hint');
-        ageHint.hidden = kidStremioCat();
-        ageHint.textContent = kidVal('kidage') ? '✓ C’est noté.' : 'Choisis son âge pour continuer.';
-        ageHint.style.color = kidVal('kidage') ? 'var(--ok)' : '#ffb35c';
-        const age = AGES.find(([v]) => v === +kidVal('kidage'))?.[1].replace(/^\S+ · /, '').toLowerCase() || '';
-        const who = nuv ? (kidVal('kidprof') === 'old' ? `le profil « ${kidProfile.selectedOptions[0]?.textContent || '…'} »` : `un profil « ${document.getElementById('kid-name').value.trim() || 'Jeunesse'} »`) : '';
-        lead.textContent = kidStremioCat() ? 'On ajoute la catégorie Jeunesse (3 rangées) à ton accueil Stremio. Tes addons ne bougent pas.'
-          : nuv ? `On prépare ${who} pour ton enfant (${age || 'âge à choisir'}) sur ton compte Nuvio, avec l’espace enfant et tes addons de liens. Tes profils à toi ne changent pas.`
-            : `On remplace tout ce qu’il y a sur ce compte Stremio par l’espace enfant (${age || 'âge à choisir'}) et tes addons de liens. À faire sur le compte de ton enfant, pas sur le tien.`;
-        if (!btn.disabled) btn.textContent = kidStremioCat() ? 'Ajouter la catégorie Jeunesse' : 'Créer l’espace enfant';
+        const qui = kidActives().filter(Boolean).map((f) => {
+          const age = f.manque() ? 'âge à choisir' : Enfant.nom(f.conf());
+          return nuv ? `« ${kidNew() ? f.nom() : kidProfile.selectedOptions[0]?.textContent || '…'} » (${age})` : age;
+        }).join(', ');
+        lead.textContent = kidStremioCat() ? `On ajoute la catégorie Jeunesse (${qui}) à ton accueil Stremio. Tes addons ne bougent pas.`
+          : nuv ? `On prépare ${kidActives().length > 1 ? 'les profils' : 'le profil'} ${qui} sur ton compte Nuvio, avec l’espace enfant et les addons de liens. Tes profils à toi ne changent pas.`
+            : `On remplace tout ce qu’il y a sur ce compte Stremio par l’espace enfant (${qui}) et les addons de liens. À faire sur le compte de ton enfant, pas sur le tien.`;
+        if (!btn.disabled) btn.textContent = kidStremioCat() ? 'Ajouter la catégorie Jeunesse' : kidNew() && kidFiches.length > 1 ? `Créer les ${kidFiches.length} espaces enfant` : 'Créer l’espace enfant';
       } else {
         lead.textContent = `On installe ${n} addon${n > 1 ? 's' : ''} sur ton compte ${app}, sur tous tes appareils. Ça prend quelques secondes.`;
         if (!btn.disabled) btn.textContent = `Installer les ${n} addons`;
@@ -943,6 +963,8 @@
     }
     form.addEventListener('input', updateSummary);
     form.addEventListener('change', updateSummary);
+    addKid('Jeunesse');
+    kidSeul = Enfant.fiche(kidOpt);
     // Arrivée : #enfants (lien direct) ouvre l'espace enfant, #addons le reste ; sinon l'écran de choix
     setMode(location.hash === '#enfants' ? 'enfant' : location.hash === '#addons' ? 'adulte' : '');
 
@@ -974,27 +996,25 @@
 
       if (!authKey && (!email || !password)) return line('Il manque ton email ou ton mot de passe.', 'ko');
       if (!form.querySelector('input[name=res]:checked')) return line('Coche au moins une résolution.', 'ko');
-      if (!adKey && !tbKey) return line('Il manque ta clé AllDebrid ou TorBox : sans elle, les addons ne peuvent rien lire.', 'ko');
-      if (Object.values(mine).some((u) => !/^https:\/\/.+\/manifest\.json$/.test(u))) return line('Un lien « j’ai déjà un compte » doit commencer par https:// et finir par /manifest.json.', 'ko');
       const kid = mode === 'enfant';
+      const kidCat = kid && kidStremioCat();
+      if (!adKey && !tbKey && !kidCat) return line('Il manque ta clé AllDebrid ou TorBox : sans elle, les addons ne peuvent rien lire.', 'ko');
+      if (Object.values(mine).some((u) => !/^https:\/\/.+\/manifest\.json$/.test(u))) return line('Un lien « j’ai déjà un compte » doit commencer par https:// et finir par /manifest.json.', 'ko');
       if (!kid && !ADDONS.some((a) => a.on && !a.off)) return line('Tous les addons sont décochés : coche au moins un addon dans la liste.', 'ko');
-      const kidAgeNum = +kidVal('kidage');
       // Espace enfant : Nuvio = un profil (nouveau ou existant) ; Stremio = tout le compte (compte de l'enfant) ou une simple catégorie
       const targets = kid
         ? (platform === 'nuvio'
-          ? (kidVal('kidprof') === 'old' ? [{ id: +kidProfile.value, name: kidProfile.selectedOptions[0].textContent, pin: kidPin.hidden ? undefined : kidPin.value, age: kidAgeNum }] : [])
-          : [{ id: 1, name: '', age: kidAgeNum, wholeAccount: true }])
+          ? (kidVal('kidprof') === 'old' ? [{ id: +kidProfile.value, name: kidProfile.selectedOptions[0].textContent, pin: kidPin.hidden ? undefined : kidPin.value, conf: kidSeul.conf() }] : [])
+          : [{ id: 1, name: '', conf: kidSeul.conf(), wholeAccount: true }])
         : platform === 'nuvio' && profilesLoaded
         ? [...profilesList.querySelectorAll('[data-profile]:checked:not(:disabled)')].map((b) => ({
           id: +b.dataset.profile, name: b.parentNode.textContent, pin: profilesList.querySelector(`[data-pin="${b.dataset.profile}"]`)?.value.trim(),
-          age: +profilesList.querySelector(`[data-age="${b.dataset.profile}"]`)?.value || 0,
         }))
         : [{ id: 1, name: '' }];
-      const kidMake = kid && platform === 'nuvio' && kidVal('kidprof') === 'new'
-        ? { name: document.getElementById('kid-name').value.trim() || 'Jeunesse', age: kidAgeNum } : null;
-      if (!targets.length && !kidMake) return line('Aucun profil Nuvio coché : coche au moins un profil (onglet « Ton appli »).', 'ko');
-      if ((kidMake || targets.some((t) => t.age)) && !tmdbOk()) {
-        return line('Un profil Jeunesse a besoin de ta clé TMDB (gratuite) : mets-la dans l’onglet « Ta clé TMDB », puis réessaie.', 'ko');
+      const kidMakes = kid && kidNew() ? kidFiches.map((f) => ({ name: f.nom(), conf: f.conf() })) : [];
+      if (!targets.length && !kidMakes.length) return line('Aucun profil Nuvio coché : coche au moins un profil (onglet « Ton appli »).', 'ko');
+      if (kid && !tmdbOk()) {
+        return line('L’espace enfant a besoin de ta clé TMDB (gratuite) : mets-la dans l’onglet « Ta clé TMDB », puis réessaie.', 'ko');
       }
       const lockedNoPin = targets.find((t) => t.pin != null && t.pin.length !== 4);
       if (lockedNoPin) return line(`Le profil ${lockedNoPin.name} a un PIN : tape ses 4 chiffres à côté de son nom (onglet « Ton appli »).`, 'ko');
@@ -1022,8 +1042,8 @@
         }
 
         // Stremio, « juste une catégorie » : on ajoute un seul addon à la liste, sans rien fabriquer d'autre
-        if (kid && kidStremioCat()) {
-          const url = `${catfrUrl(CATFR_JEUNESSE, '')}/manifest.json`;
+        if (kidCat) {
+          const url = `${Enfant.base(tmdb, { ...kidSeul.conf(), l: 1 })}/manifest.json`;
           const manifest = await (await fetch(url, { signal: AbortSignal.timeout(15000) })).json();
           const current = await stremio.get(token);
           const key = `stremio|${authKey || email}|1`;
@@ -1032,8 +1052,10 @@
           if (current.some((a) => a.transportUrl === url)) {
             line('La catégorie Jeunesse est déjà sur ton compte : rien à faire.', 'ok done');
           } else {
-            await stremio.set(token, [...current, { transportUrl: url, transportName: '', manifest, flags: {} }]);
-            line('Catégorie Jeunesse ajoutée à ton accueil (3 rangées). Tes autres addons n’ont pas bougé.', 'ok done');
+            // Une catégorie déjà posée (autre âge, ou l'ancienne version) est remplacée, pas doublée
+            const others = current.filter((a) => !Enfant.confDe(a.transportUrl) && a.manifest?.name !== 'Catalogue FR Jeunesse');
+            await stremio.set(token, [...others, { transportUrl: url, transportName: '', manifest, flags: {} }]);
+            line('Catégorie Jeunesse ajoutée à ton accueil. Tes autres addons n’ont pas bougé.', 'ok done');
             line('Ferme complètement Stremio puis rouvre-le : les rangées apparaissent en bas de ton accueil.', 'wait');
           }
           return;
@@ -1041,7 +1063,7 @@
 
         line('Vérification de tes clés et fabrication des liens…');
         const tLinks = performance.now();
-        const body = { alldebrid: adKey, torbox: tbKey, tmdb, trackers, mine, notes: form.notes.checked, qualite: { res: [...form.querySelectorAll('input[name=res]:checked')].map((i) => i.value), cam: form.cam.checked } };
+        const body = { alldebrid: adKey, torbox: tbKey, tmdb, trackers, mine, notes: form.notes.checked, qualite: { res: [...form.querySelectorAll('input[name=res]:checked')].map((i) => i.value), cam: form.cam.checked }, vf: kid && form.vf.checked };
         const links = await postJson('/api/liens', { ...body, skip });
         const msTxt = (t) => `${Math.round(performance.now() - t)} ms`;
         line(`Liens fabriqués en ${msTxt(tLinks)}`);
@@ -1078,19 +1100,18 @@
         const got = results.filter((a) => !a.failed);
         if (!got.length) throw new Error('aucun addon n’a répondu');
 
-        // Profil d'enfant (Nuvio) : Catalogue FR « Famille » à son âge, à la place des fiches ; un même âge = un même lien
-        const kidFor = async (age) => {
-          const base = jeunesseBase(tmdb, age);
-          const kid = await fetchOne({ name: 'Jeunesse FR', url: `${base}/manifest.json` });
-          return kid.failed ? null : { ...kid, base };
+        // Espace enfant : Jeunesse FR à la place des fiches, avec les réglages de chaque enfant dans son lien
+        const kidFor = async (conf) => {
+          const base = Enfant.base(tmdb, conf);
+          const j = await fetchOne({ name: 'Jeunesse FR', url: `${base}/manifest.json` });
+          return j.failed ? null : { ...j, base };
         };
-        const kids = new Map();
-        for (const age of new Set(targets.map((t) => t.age).filter(Boolean))) kids.set(age, await kidFor(age));
-        for (const t of targets) t.kid = t.age ? kids.get(t.age) : undefined;
-        if (kidMake) {
-          const made = await makeKidProfile(token, kidMake.name);
-          if (made) targets.push({ id: made, name: kidMake.name, age: kidMake.age, created: true, kid: kids.has(kidMake.age) ? kids.get(kidMake.age) : await kidFor(kidMake.age) });
+        for (const t of targets) t.kid = t.conf ? await kidFor(t.conf) : undefined;
+        for (const k of kidMakes) {
+          const made = await makeKidProfile(token, k.name);
+          if (made) targets.push({ id: made, ...k, created: true, kid: await kidFor(k.conf) });
         }
+        if (!targets.length) throw new Error('aucun profil enfant n’a pu être créé');
 
         // Écrit la liste sur chaque profil ; resservira tel quel pour « Réessayer » (got aura grandi)
         const FICHES = ['Catalogue FR', 'Jeunesse FR', 'TMDB (français)', 'TMDB Collections'];
@@ -1164,7 +1185,7 @@
           results.push(...now);
           got.push(...now.filter((a) => !a.failed));
           // Un enfant dont le catalogue manquait : on retente aussi le sien
-          for (const t of targets.filter((x) => x.kid === null)) t.kid = await kidFor(t.age);
+          for (const t of targets.filter((x) => x.kid === null)) t.kid = await kidFor(t.conf);
           await write();
           done();
         };

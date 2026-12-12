@@ -120,3 +120,13 @@ test('qualité : au moins une résolution', () => {
   assert.strictEqual(readQualite({ res: ['8k'] }), null);
   assert.deepStrictEqual(readQualite({}).res, ['4k', '1080p', '720p', '480p']);
 });
+
+test('enfant, VF seulement : ni VOSTFR ni VO, et pas d’addon qui ne sait pas filtrer', async () => {
+  const links = await buildLinks({ alldebrid: 'ADKEY12345', tmdbToken: TMDB, vf: true });
+  const by = Object.fromEntries(links.map((a) => [a.name, a]));
+  assert(!by.Torrentio && !by.TorrentsDB);
+  const dec = (u) => JSON.parse(Buffer.from(u.split('/')[3], 'base64').toString());
+  assert.strictEqual(dec(by['UwU-FR'].url).fallback_vo, false);
+  assert(!dec(by['UwU-FR'].url).sort_languages.includes('VOSTFR'));
+  assert.deepStrictEqual(dec(by.Comet.url).languages.required, ['fr']);
+});

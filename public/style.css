@@ -330,7 +330,7 @@ body[data-mode='enfant'] .adulte-only, body[data-mode='adulte'] .enfant-only, bo
 /* Espace enfant : tout le parcours passe en jaune */
 body[data-mode='enfant'] { --accent: var(--kid); --soft: rgba(255, 179, 92, 0.14); }
 .kidway { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
-.kidway legend, .ages legend { padding: 0; margin-bottom: 8px; font-size: 15px; font-weight: 700; }
+.kidway legend { padding: 0; margin-bottom: 8px; font-size: 15px; font-weight: 700; }
 .way { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: 16px; background: var(--surface2); border: 2px solid transparent; cursor: pointer; }
 .way:has(input:checked) { border-color: var(--accent); background: var(--soft); }
 .way input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); flex: none; }
@@ -338,23 +338,36 @@ body[data-mode='enfant'] { --accent: var(--kid); --soft: rgba(255, 179, 92, 0.14
 .way strong { font-size: 16px; }
 .way em { font-style: normal; font-size: 12px; font-weight: 800; color: var(--ok); margin-left: 6px; text-transform: uppercase; }
 .way small { font-size: 14px; color: var(--dim); }
-.ages { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.age-card { position: relative; padding: 16px; border-radius: 16px; background: var(--surface2); border: 2px solid transparent; display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
-.age-card input { position: absolute; opacity: 0; pointer-events: none; }
-.age-card:has(input:checked) { border-color: var(--accent); background: var(--soft); }
-.age-card:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-.age-card strong { font-size: 16px; }
-.age-card small { font-size: 13px; color: var(--dim); }
 .kid-aside { display: flex; flex-direction: column; gap: 12px; }
 .kid-aside > div { display: flex; flex-direction: column; gap: 12px; }
 .kid-sees { padding: 14px 16px; border-radius: 14px; background: var(--surface2); display: flex; flex-direction: column; gap: 2px; }
 .kid-sees span { font-size: 14px; color: var(--dim); }
-#kid-pick select { flex: 1; height: 56px; padding: 0 14px; border-radius: var(--r-field); border: 2px solid transparent; background: var(--surface2); color: var(--text); font: 600 15px Figtree, system-ui, sans-serif; }
+#kid-pick select, .kid-fiche select { flex: 1; height: 56px; padding: 0 14px; border-radius: var(--r-field); border: 2px solid transparent; background: var(--surface2); color: var(--text); font: 600 15px Figtree, system-ui, sans-serif; }
 #kid-pin { flex: 0 0 110px; letter-spacing: 4px; }
 @media (max-width: 900px) {
   .choose { padding: 24px 16px; }
-  .paths, .ages { grid-template-columns: minmax(0, 1fr); }
-  .ages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .paths { grid-template-columns: minmax(0, 1fr); }
   .path { min-height: 0; padding: 24px; }
   .path strong { font-size: 26px; }
 }
+
+/* Fiche d'un enfant (enfant.js) : une par enfant, séparées par un filet */
+.kid-fiches { display: flex; flex-direction: column; gap: 28px; }
+.kid-fiche { display: flex; flex-direction: column; gap: 16px; }
+.kid-fiche + .kid-fiche { padding-top: 28px; border-top: 1px solid var(--surface2); }
+.kid-fiche select { width: 100%; }
+.kid-fiche select:focus { outline: none; border-color: var(--accent); }
+.kid-tete { display: flex; justify-content: flex-end; }
+.kid-tete:empty { display: none; }
+.kid-phrase { font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+.kid-phrase strong { color: var(--text); }
+.kid-phrase.a-faire { color: var(--accent); font-weight: 600; }
+#kid-add { align-self: flex-start; }
+.titres { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.titres:empty { display: none; }
+.titres li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 48px; }
+.titres li span { flex: 1 1 200px; font-weight: 600; }
+.mini { min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--surface2); color: var(--text); font: 700 14px Figtree, system-ui, sans-serif; cursor: pointer; transition: transform 160ms var(--ease-out); }
+.mini:active { transform: scale(0.97); }
+.mini[aria-pressed='true'][data-choix='b'] { background: var(--danger); color: var(--ink); }
+.mini[aria-pressed='true'][data-choix='o'] { background: var(--ok); color: var(--ink); }

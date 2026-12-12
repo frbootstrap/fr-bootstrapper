@@ -17,7 +17,7 @@
     .steps li { margin: 4px 0; }
   </style>
 </head>
-<body>
+<body data-mode="enfant">
   <header class="topbar">
     <a class="brand" href="/" style="color: inherit">
       <img src="/icon-512-fusee.png" width="34" height="34" alt="" />
@@ -32,8 +32,8 @@
       <p class="lead">Des films et des séries pour enfants, en français : rangées d’accueil, recherche et fiches avec les épisodes. Seuls les titres classés officiellement sous l’âge choisi apparaissent.</p>
 
       <div class="unlocks">
-        <div><strong>Filtré par âge</strong><span>Classification française, sinon américaine. Un titre sans classification est écarté, comme l’horreur, et la guerre jusqu’à 12 ans.</span></div>
-        <div><strong>Recherche verrouillée</strong><span>Chaque résultat est vérifié avant d’être montré : « Saw » ou « South Park » ne renvoient rien.</span></div>
+        <div><strong>Filtré par âge</strong><span>Classification française, sinon américaine. Un titre sans classification est écarté (sauf quelques séries françaises vérifiées à la main), comme l’horreur, et la guerre jusqu’à 12 ans.</span></div>
+        <div><strong>Recherche verrouillée</strong><span>Chaque résultat et chaque fiche sont vérifiés : « Saw » ou « South Park » ne renvoient rien.</span></div>
       </div>
 
       <div class="field">
@@ -53,13 +53,7 @@
         </ol>
       </details>
 
-      <fieldset class="choice">
-        <legend>Pour quel âge&nbsp;?</legend>
-        <label class="chip"><input type="radio" name="age" value="7" /> Moins de 7 ans</label>
-        <label class="chip"><input type="radio" name="age" value="10" checked /> Moins de 10 ans</label>
-        <label class="chip"><input type="radio" name="age" value="12" /> Moins de 12 ans</label>
-        <label class="chip"><input type="radio" name="age" value="16" /> Moins de 16 ans</label>
-      </fieldset>
+      <div id="fiche" class="kid-fiches"></div>
 
       <div class="field">
         <label>Ton lien d’installation</label>
@@ -69,25 +63,31 @@
         <a class="btn btn-primary" id="stremio" href="#" aria-disabled="true">Installer dans Stremio</a>
         <button class="btn" type="button" id="copy" disabled>Copier le lien (Nuvio, autres)</button>
       </div>
-      <p class="form-hint">Sur Nuvio : Réglages → Addons → colle le lien. Pour un vrai profil enfant sur Nuvio (accueil arrangé, collections Genres, Studios et Chaînes, sans aucun autre catalogue), passe plutôt par le <a href="/">FR Bootstrapper</a> : il crée le profil et installe tout d’un coup.</p>
+      <p class="form-hint">Sur Nuvio : Réglages → Addons → colle le lien. Pour un vrai profil enfant sur Nuvio (accueil arrangé, dossiers Héros, Sagas et Chaînes, sans aucun autre catalogue), passe plutôt par le <a href="/">FR Bootstrapper</a> : il crée le profil et installe tout d’un coup.</p>
       <p class="form-hint">Les liens vidéo viennent de tes autres addons (Torrentio, Lumio…) : Jeunesse FR ne fournit que les fiches. Sur un profil où d’autres addons ont leurs propres catalogues ou leur recherche, ceux-là ne sont pas filtrés.</p>
     </form>
   </main>
 
   <footer>Cette page n’héberge aucun contenu. Données des films et séries : TMDB. Code public, aucune donnée gardée.</footer>
 
+  <script src="/enfant.js"></script>
   <script>
   (() => {
     const $ = (id) => document.getElementById(id);
     const form = $('f');
-    const b64url = (o) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     const ok = (t) => /^eyJ[\w-]+\.[\w-]+\.[\w-]+$/.test(t);
     let url = '';
+    let pret = false;
+
+    const fiche = Enfant.fiche({ jeton: () => (ok($('tmdb').value.trim()) ? $('tmdb').value.trim() : ''), change: () => update() });
+    $('fiche').append(fiche.el);
 
     function update() {
+      if (!pret) return;
       const t = $('tmdb').value.trim();
-      url = ok(t) ? `${location.origin}/jeunesse/${b64url({ t, a: +form.age.value })}/manifest.json` : '';
-      $('lien').textContent = url || (t ? 'Ce n’est pas un jeton de lecture TMDB : il faut le long, qui commence par eyJ.' : 'Colle d’abord ta clé TMDB.');
+      const manque = ok(t) && fiche.manque();
+      url = ok(t) && !manque ? `${Enfant.base(t, fiche.conf())}/manifest.json` : '';
+      $('lien').textContent = url || (manque ? `${manque} de ton enfant.` : t ? 'Ce n’est pas un jeton de lecture TMDB : il faut le long, qui commence par eyJ.' : 'Colle d’abord ta clé TMDB.');
       $('stremio').href = url ? url.replace(/^https:/, 'stremio:') : '#';
       $('stremio').setAttribute('aria-disabled', String(!url));
       $('copy').disabled = !url;
@@ -111,6 +111,13 @@
       hint.textContent = r?.ok ? '✓ Clé acceptée.' : r?.status === 401 ? '✗ TMDB refuse ce jeton : copie le « jeton d’accès en lecture », le long qui commence par eyJ.' : '? TMDB ne répond pas pour l’instant, impossible de vérifier.';
       hint.style.color = r?.ok ? 'var(--ok)' : r?.status === 401 ? 'var(--danger)' : '';
     });
+    // Engrenage « Configurer » (…/jeunesse/<réglage>/configure) : on repart des réglages actuels
+    pret = true;
+    const avant = Enfant.confDe(location.pathname);
+    if (avant) {
+      if (ok(avant.t)) $('tmdb').value = avant.t;
+      fiche.reprendre(avant);
+    }
     update();
   })();
   </script>
