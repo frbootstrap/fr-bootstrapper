@@ -59,16 +59,20 @@
       <section class="step" data-step="appli">
         <h1>Connecte ton compte</h1>
         <p class="lead">Installe d’un coup des addons francophones sur Stremio ou Nuvio. Ton mot de passe part directement de ton navigateur vers Stremio ou Nuvio, jamais chez nous.</p>
-        <fieldset class="choice">
+        <fieldset class="choice apps">
           <legend>Ton appli</legend>
-          <label class="chip"><input type="radio" name="platform" value="stremio" checked /> Stremio</label>
-          <label class="chip"><input type="radio" name="platform" value="nuvio" /> Nuvio</label>
+          <label class="chip"><input type="radio" name="platform" value="stremio" checked /><strong>Stremio</strong>
+            <span class="enfant-only app-diff"><b>Pas de profils</b><span>Il faut un 2e compte Stremio par enfant, à créer avec une autre adresse e-mail</span><span>Son accueil : des rangées de films et de séries de son âge</span><span>Il se connecte avec son compte sur ses appareils</span></span></label>
+          <label class="chip"><input type="radio" name="platform" value="nuvio" /><strong>Nuvio <em class="enfant-only">conseillé</em></strong>
+            <span class="enfant-only app-diff"><b>Un profil par enfant, comme sur Netflix</b><span>Tout reste sur ton compte : on crée les profils pour toi, même plusieurs d’un coup</span><span>Son accueil : les mêmes rangées, plus des dossiers (héros, sagas, studios, chaînes)</span><span>Sur une télé partagée, il choisit son profil, et un code PIN peut fermer le tien</span></span></label>
         </fieldset>
+        <p class="form-hint enfant-only">Les deux sont gratuits, avec les mêmes vidéos et le même filtre par âge.</p>
         <fieldset class="kidway enfant-only stremio-only">
-          <legend>Stremio n’a pas de profils. Comment veux-tu faire&nbsp;?</legend>
+          <legend>Comment veux-tu faire sur Stremio&nbsp;?</legend>
           <label class="way"><input type="radio" name="kidway" value="compte" checked /><span><strong>Un compte Stremio rien que pour lui <em>conseillé</em></strong><small>Crée un 2e compte Stremio sur <a href="https://web.stremio.com/#/intro" target="_blank" rel="noopener">web.stremio.com</a> avec une autre adresse e-mail (gratuit), puis mets son email et son mot de passe juste en dessous. On n’y installe que des choses pour enfants. Sur sa tablette ou sa télé, connecte-toi avec ce compte.</small></span></label>
           <label class="way"><input type="radio" name="kidway" value="categorie" /><span><strong>Juste une catégorie Jeunesse sur mon compte</strong><small>Quelques rangées de plus sur ton accueil (Héros, Films et Séries pour enfants, Noël en décembre), filtrées à son âge. Le reste de Stremio n’est pas filtré. Tes addons ne bougent pas.</small></span></label>
         </fieldset>
+        <p class="form-hint enfant-only nuvio-only" hidden>Mets ci-dessous ton compte Nuvio habituel : le profil de ton enfant y sera ajouté, à côté des tiens. Pas encore de compte&nbsp;? L’appli est sur <a href="https://nuvio.tv" target="_blank" rel="noopener">nuvio.tv</a>.</p>
         <div class="grid2">
           <div class="field">
             <label for="email">Email du compte</label>
@@ -87,7 +91,6 @@
             <p class="form-hint">Sur <a href="https://web.stremio.com" target="_blank" rel="noopener">web.stremio.com</a>, connecte-toi, appuie sur F12, onglet Console, tape <code>JSON.parse(localStorage.getItem("profile")).auth.key</code> puis Entrée, et copie le résultat.</p>
           </div>
         </details>
-        <p class="form-hint enfant-only nuvio-only" hidden>Ton compte Nuvio habituel : le profil de ton enfant y sera ajouté, à côté des tiens.</p>
         <p class="form-hint enfant-only stremio-only" id="kid-account-hint"></p>
         <div class="field nuvio-only adulte-only" hidden>
           <button class="btn" type="button" id="load-profiles">Voir mes profils Nuvio</button>
@@ -251,10 +254,10 @@
         <p class="form-hint">Les vidéos passent par ta clé debrid. Seuls les titres classés officiellement apparaissent, sans horreur ; un titre sans classification est écarté.</p>
       </div>
       <div class="stremio-only">
-        <h2>Pourquoi Nuvio fait plus&nbsp;?</h2>
-        <p class="form-hint">Sur Stremio, un compte = les mêmes addons pour tout le monde. D’où l’idée d’un compte à part pour ton enfant : tu te connectes avec sur son appareil.</p>
-        <p class="form-hint">Nuvio a des profils, comme Netflix : un seul compte, et chacun choisit son profil en ouvrant l’appli. Celui de ton enfant reçoit en plus un accueil arrangé avec des collections (genres, studios, chaînes).</p>
-        <p class="form-hint">Nuvio est gratuit et prend les mêmes addons. Pour l’essayer, choisis-le dans « Ton appli ».</p>
+        <h2>Ce que verra ton enfant</h2>
+        <div class="kid-sees"><strong>Des rangées pour enfants</strong><span>Ses héros, des films et des séries de son âge, les films de Noël en décembre</span></div>
+        <div class="kid-sees kid-hide-cat"><strong>Une recherche verrouillée</strong><span>Chaque résultat et chaque fiche sont vérifiés : rien au-dessus de son âge</span></div>
+        <p class="form-hint">Les vidéos passent par ta clé debrid. Seuls les titres classés officiellement apparaissent, sans horreur ; un titre sans classification est écarté.</p>
       </div>
     </aside>
 

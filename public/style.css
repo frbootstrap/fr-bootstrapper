@@ -337,6 +337,16 @@ body[data-mode='enfant'] { --accent: var(--kid); --soft: rgba(255, 179, 92, 0.14
 .way small { font-size: 14px; color: var(--dim); }
 .kid-aside { display: flex; flex-direction: column; gap: 12px; }
 .kid-aside > div { display: flex; flex-direction: column; gap: 12px; }
+/* Choix de l'appli, chemin enfant : deux cartes comparées ligne à ligne (de simples boutons chez l'adulte) */
+.apps em { font-style: normal; font-size: 12px; font-weight: 800; color: var(--ok); margin-left: 6px; text-transform: uppercase; }
+body[data-mode='enfant'] .apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+body[data-mode='enfant'] .apps .chip { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px 20px; border-radius: 16px; border: 2px solid transparent; }
+body[data-mode='enfant'] .apps .chip:has(input:checked) { border-color: var(--accent); background: var(--soft); color: var(--text); }
+body[data-mode='enfant'] .apps .chip > strong { font-size: 20px; font-weight: 800; }
+.app-diff { display: flex; flex-direction: column; gap: 10px; font-weight: 400; font-size: 14px; line-height: 1.45; }
+.app-diff b { font-size: 15px; }
+.app-diff span { color: var(--dim); }
+@media (max-width: 700px) { body[data-mode='enfant'] .apps { grid-template-columns: minmax(0, 1fr); } }
 .kid-sees { padding: 14px 16px; border-radius: 14px; background: var(--surface2); display: flex; flex-direction: column; gap: 2px; }
 .kid-sees span { font-size: 14px; color: var(--dim); }
 #kid-pick select, .kid-fiche select { flex: 1; height: 56px; padding: 0 14px; border-radius: var(--r-field); border: 2px solid transparent; background: var(--surface2); color: var(--text); font: 600 15px Figtree, system-ui, sans-serif; }
