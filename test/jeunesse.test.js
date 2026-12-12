@@ -157,3 +157,9 @@ test('un nom avec & arrive entier', async () => {
   const opt = { fetchImpl: async (url) => (url.includes('/collection/') ? Response.json({ parts: [{ id: 1 }] }) : faux(url)), memo: memoire() };
   assert.deepStrictEqual(ids(await handle(`${lien({ a: 10 })}/catalog/movie/jeunesse-sagas/genre=${encodeURIComponent('Monstres & Cie')}.json`, opt)), [1]);
 });
+
+test('dossier sans rien à montrer avant un âge : absent', async () => {
+  const studios = async (a) => (await handle(`${lien({ a })}/manifest.json`)).body.catalogs.find((c) => c.id === 'jeunesse-studios').extra[0].options;
+  assert.ok(!(await studios(7)).includes('Laika'));
+  assert.ok((await studios(10)).includes('Laika'));
+});

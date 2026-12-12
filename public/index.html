@@ -528,12 +528,13 @@
       };
       await part('Collections', async () => {
         const ours = await (await fetch(`${base}/collections.json`, { signal: AbortSignal.timeout(15000) })).json();
-        if (!Array.isArray(ours) || !ours.length) throw new Error('le Catalogue FR n’a renvoyé aucune collection');
+        if (!Array.isArray(ours) || (!ours.length && !kid)) throw new Error('le Catalogue FR n’a renvoyé aucune collection');
         const old = firstRow(await rpc('sync_pull_collections', {}), 'collections_json') || [];
         was.collections = old;
         const ids = new Set(ours.map((c) => c.id));
         const mine = kid ? [] : old.filter((c) => c && !ids.has(c.id)); // celles faites par la personne restent (sauf profil Jeunesse)
         await rpc('sync_push_collections', { p_collections_json: [...ours, ...mine] });
+        if (!ours.length) return 'aucune (en mode tout-petits, tout est déjà sur l’accueil)'; // les anciennes sont vidées : elles ne sont pas filtrées
         return `${ours.length} installées${mine.length ? `, tes ${mine.length} à toi gardées` : ''}`;
       });
       await part('Ordre de l’accueil', async () => {

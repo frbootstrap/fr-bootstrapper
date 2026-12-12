@@ -283,7 +283,7 @@ footer { max-width: 1280px; margin: 0 auto; padding: calc(var(--u) * 4) calc(var
 .profiles li.off label { cursor: default; }
 .profiles li small { font-size: 13px; font-weight: 700; color: var(--dim); }
 .profiles li { flex-wrap: wrap; }
-.profiles li select, .kid-new select {
+.profiles li select {
   height: 44px;
   padding: 0 10px;
   border-radius: var(--r-field);
@@ -292,14 +292,11 @@ footer { max-width: 1280px; margin: 0 auto; padding: calc(var(--u) * 4) calc(var
   color: var(--text);
   font: 600 14px Figtree, system-ui, sans-serif;
 }
-.profiles li select:focus, .kid-new select:focus { outline: none; border-color: var(--accent); }
-.kid-new { display: flex; flex-direction: column; gap: 8px; }
+.profiles li select:focus { outline: none; border-color: var(--accent); }
 .kids { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px; border-radius: 16px; background: var(--soft); }
 .kids .sub { margin: 0; }
 .kids > div { display: flex; flex-direction: column; gap: 10px; }
 .kids > div[hidden] { display: none; }
-.kid-new[hidden], .kid-new .row[hidden] { display: none; }
-.kid-new select { height: 56px; }
 
 /* Chemins : écran de choix, mode adulte / enfant */
 [hidden] { display: none !important; }
@@ -355,7 +352,7 @@ body[data-mode='enfant'] { --accent: var(--kid); --soft: rgba(255, 179, 92, 0.14
 .kid-fiches { display: flex; flex-direction: column; gap: 28px; }
 .kid-fiche { display: flex; flex-direction: column; gap: 16px; }
 .kid-fiche + .kid-fiche { padding-top: 28px; border-top: 1px solid var(--surface2); }
-.kid-fiche select { width: 100%; height: 56px; }
+.kid-fiche select { width: 100%; flex: none; }
 .kid-fiche select:focus { outline: none; border-color: var(--accent); }
 .kid-tete { display: flex; justify-content: flex-end; }
 .kid-tete:empty { display: none; }
