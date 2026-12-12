@@ -940,7 +940,9 @@
         const nuv = form.platform.value === 'nuvio';
         document.getElementById('kid-old').hidden = !nuv || kidVal('kidprof') !== 'old';
         if (kidSeul) {
-          kidBox.replaceChildren(...kidActives().map((f) => f.el));
+          // Seulement si la liste change : remplacer une fiche en cours de frappe ferait perdre le curseur
+          const els = kidActives().map((f) => f.el);
+          if (els.length !== kidBox.children.length || els.some((e, i) => e !== kidBox.children[i])) kidBox.replaceChildren(...els);
           kidAdd.hidden = !kidNew() || kidFiches.length >= 5; // 6 profils au plus chez Nuvio, dont le principal
         }
         document.getElementById('kid-account-hint').innerHTML = kidStremioCat() ? 'Ton compte Stremio habituel : la catégorie Jeunesse y sera ajoutée.' : 'Mets ici l’email et le mot de passe <strong>du compte de ton enfant</strong>, pas du tien.';
