@@ -23,12 +23,12 @@ test('TMDB seul : WaStream en plus, pas Stream-Fusion', async () => {
   assert(n.includes('WaStream') && !n.includes('Stream-Fusion'));
 });
 
-test('TMDB + tr4ker : tout, et la clé tr4ker part chez UwU', async () => {
-  const links = await buildLinks({ alldebrid: 'ADKEY12345', torbox: 'TBKEY12345', tmdbToken: TMDB, trackers: { tr4ker: 'TRK123456' } });
+test('TMDB + c411 : tout, et la clé c411 part chez UwU', async () => {
+  const links = await buildLinks({ alldebrid: 'ADKEY12345', torbox: 'TBKEY12345', tmdbToken: TMDB, trackers: { c411: 'TRK123456' } });
   const by = Object.fromEntries(links.map((a) => [a.name, a]));
   assert(by['Stream-Fusion'] && by.WaStream);
   const dec = (u) => JSON.parse(Buffer.from(u.split('/')[3], 'base64').toString());
-  assert.strictEqual(dec(by['UwU-FR'].url).tr4ker_key, 'TRK123456');
+  assert.strictEqual(dec(by['UwU-FR'].url).c411_key, 'TRK123456');
   assert.match(by.Torrentio.url, /alldebrid=ADKEY12345/);
 });
 
@@ -67,9 +67,9 @@ test('jeton TMDB invalide refusé', () => {
 test('vérif tracker : valide, refusée, ou vérificateur en panne', async () => {
   const { checkTracker } = require('../lib/addons');
   const reply = (status) => { global.fetch = async (url) => ({ json: async () => (String(url).includes('csrf') ? { token: 't' } : { status }) }); };
-  reply('valid'); assert.deepStrictEqual(await checkTracker('tr4ker', 'KEY12345'), {});
-  reply('invalid'); assert(await checkTracker('tr4ker', 'KEY12345').then((r) => r.error));
-  reply('unknown'); assert(await checkTracker('tr4ker', 'KEY12345').then((r) => r.note));
+  reply('valid'); assert.deepStrictEqual(await checkTracker('c411', 'KEY12345'), {});
+  reply('invalid'); assert(await checkTracker('c411', 'KEY12345').then((r) => r.error));
+  reply('unknown'); assert(await checkTracker('c411', 'KEY12345').then((r) => r.note));
 });
 
 test('notes sur les affiches : clé RPDB seulement si la case est cochée', async () => {
@@ -81,7 +81,7 @@ test('notes sur les affiches : clé RPDB seulement si la case est cochée', asyn
 test('pas de 4K : chaque addon qui sait filtrer reçoit le filtre', async () => {
   global.fetch = offline; // un test plus haut le remplace
   sent.length = 0;
-  const links = await buildLinks({ alldebrid: 'ADKEY12345', tmdbToken: TMDB, trackers: { tr4ker: 'TRK123456' }, qualite: { res: ['1080p', '720p', '480p'] } });
+  const links = await buildLinks({ alldebrid: 'ADKEY12345', tmdbToken: TMDB, trackers: { c411: 'TRK123456' }, qualite: { res: ['1080p', '720p', '480p'] } });
   const by = Object.fromEntries(links.map((a) => [a.name, a]));
   const dec = (u) => JSON.parse(Buffer.from(u.split('/')[3], 'base64').toString());
   assert.match(by.Torrentio.url, /\/qualityfilter=4k,cam,scr\|debridoptions=nocatalog\|/);
